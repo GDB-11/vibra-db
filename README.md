@@ -5,9 +5,10 @@ Todo lo relacionado con la base de datos de Vibra (decisión 002): migraciones D
 | Carpeta | Contenido | Estado |
 |---|---|---|
 | `compose/` | PostgreSQL 18 + Valkey para desarrollo local (Podman) | listo |
-| `migrations/<módulo>/` | Migraciones `NNNN_nombre.sql` | pendiente |
-| `seeds/` | Datos de desarrollo | pendiente |
-| `docs/` | Esquema y diagramas ER | pendiente |
+| `database/` | [Creación de la base de datos](database/create_database.sql) `VibraDB` | listo |
+| `migrations/<módulo>/` | Migraciones `NNNN_nombre.sql` | iniciales listas; falta `IngestJob` (Sprint 3) |
+| `seeds/` | Datos de desarrollo | un álbum; faltan planes y vistas previas |
+| `docs/` | [Esquema y diagramas ER](docs/schema.md) | listo |
 
 ## Convenciones
 
@@ -30,6 +31,26 @@ La fuente son las decisiones 017 (convenciones) y 018 (tablas) de `vibra-docs`.
 
 Las semillas usan valores fijos de `<Tabla>Code`, `FileKey` y `CoverKey` para que los archivos subidos a R2 sigan coincidiendo tras recrear la base.
 
+## Crear la base de datos
+
+Con un volumen de datos vacío, Compose crea la base indicada en `POSTGRES_DB` (`VibraDB`). En un servidor sin Compose, o si el volumen ya existía con otro nombre, ejecuta desde la raíz del repositorio:
+
+```bash
+podman exec -i vibra-postgres-1 psql -U vibra -d postgres -v ON_ERROR_STOP=1 < database/create_database.sql
+```
+
+El nombre distingue mayúsculas: en SQL va entre comillas dobles (`"VibraDB"`) y en las cadenas de conexión se escribe `Database=VibraDB`.
+
+## Datos de demostración
+
+Las semillas no son migraciones. Ejecútalas una vez, después de las migraciones, desde la raíz del repositorio:
+
+```bash
+podman exec -i vibra-postgres-1 psql -U vibra -d VibraDB -v ON_ERROR_STOP=1 < seeds/0001_the_new_abnormal.sql
+```
+
+La cabecera de cada archivo indica qué objetos hay que subir a R2.
+
 ## Base de datos y caché locales
 
 Requisitos: Podman 5+ con `podman compose`.
@@ -49,7 +70,7 @@ podman compose --env-file .env ps
 Verificar:
 
 ```bash
-podman exec vibra-postgres-1 psql -U vibra -d vibra -c "select version()"
+podman exec vibra-postgres-1 psql -U vibra -d VibraDB -c "select version()"
 podman exec vibra-valkey-1 valkey-cli -a "$VALKEY_PASSWORD" ping
 ```
 
