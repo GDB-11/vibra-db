@@ -20,7 +20,7 @@
 --   9. tracks/0c963cc4-df6c-4c71-a799-ec35621f0edb.flac  (Ode To The Mets)
 -- Portadas (en "vibra-images"): covers/a99bb76d-6261-4bbc-8a62-5c4c01bd0a5d/{width}.jpg
 --
--- Pendiente: filas "AudioFile" de las vistas previas de 30 s (aún no existen los AAC).
+-- Las filas "AudioFile" de las vistas previas de 30 s van en una semilla aparte (*_previews.sql).
 
 BEGIN;
 
