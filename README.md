@@ -7,7 +7,7 @@ Todo lo relacionado con la base de datos de Vibra (decisión 002): migraciones D
 | `compose/` | PostgreSQL 18 + Valkey para desarrollo local (Podman) | listo |
 | `database/` | [Creación de la base de datos](database/create_database.sql) `VibraDB` | listo |
 | `migrations/<módulo>/` | Migraciones `NNNN_nombre.sql` | iniciales listas; falta `IngestJob` (Sprint 3) |
-| `seeds/` | Datos de desarrollo | un álbum y los planes; faltan vistas previas |
+| `seeds/` | Datos de desarrollo | un álbum y los planes; las vistas previas se generan aparte |
 | `docs/` | [Esquema y diagramas ER](docs/schema.md) | listo |
 
 ## Convenciones
@@ -51,6 +51,8 @@ podman exec -i vibra-postgres-1 psql -U vibra -d VibraDB -v ON_ERROR_STOP=1 < se
 ```
 
 La cabecera de cada archivo indica qué objetos hay que subir a R2.
+
+Las vistas previas de 30 s tienen su propia semilla (`NNNN_previews.sql`), que genera `vibra-cdn-worker/scripts/vistas-previas.py` a partir de las pistas ya cargadas. Ejecútala después de las semillas de los álbumes (ver `GUIA-subidas.md` en ese repositorio).
 
 ## Base de datos y caché locales
 
