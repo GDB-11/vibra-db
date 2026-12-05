@@ -7,7 +7,7 @@ Todo lo relacionado con la base de datos de Vibra (decisión 002): migraciones D
 | `compose/` | PostgreSQL 18 + Valkey para desarrollo local (Podman) | listo |
 | `database/` | [Creación de la base de datos](database/create_database.sql) `VibraDB` | listo |
 | `migrations/<módulo>/` | Migraciones `NNNN_nombre.sql` | iniciales listas; falta `IngestJob` (Sprint 3) |
-| `seeds/` | Datos de desarrollo | un álbum; faltan planes y vistas previas |
+| `seeds/` | Datos de desarrollo | un álbum y los planes; faltan vistas previas |
 | `docs/` | [Esquema y diagramas ER](docs/schema.md) | listo |
 
 ## Convenciones
@@ -47,6 +47,7 @@ Las semillas no son migraciones. Ejecútalas una vez, después de las migracione
 
 ```bash
 podman exec -i vibra-postgres-1 psql -U vibra -d VibraDB -v ON_ERROR_STOP=1 < seeds/0001_the_new_abnormal.sql
+podman exec -i vibra-postgres-1 psql -U vibra -d VibraDB -v ON_ERROR_STOP=1 < seeds/0002_plans.sql
 ```
 
 La cabecera de cada archivo indica qué objetos hay que subir a R2.
