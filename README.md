@@ -7,7 +7,7 @@ Todo lo relacionado con la base de datos de Vibra (decisión 002): migraciones D
 | `compose/` | PostgreSQL 18 + Valkey para desarrollo local (Podman) | listo |
 | `database/` | [Creación de la base de datos](database/create_database.sql) `VibraDB` | listo |
 | `migrations/<módulo>/` | Migraciones `NNNN_nombre.sql` | iniciales listas; falta `IngestJob` (Sprint 3) |
-| `seeds/` | Datos de desarrollo | un álbum y los planes; las vistas previas se generan aparte |
+| `seeds/` | Datos de desarrollo | álbumes, los planes y las vistas previas; los álbumes y las vistas previas los generan los scripts de `vibra-cdn-worker` |
 | `docs/` | [Esquema y diagramas ER](docs/schema.md) | listo |
 
 ## Convenciones
@@ -88,4 +88,5 @@ Notas:
 - El servidor usa la zona horaria `UTC`. Si el contenedor ya existía, vuelve a ejecutar `up -d` para recrearlo.
 - PostgreSQL 18 monta el volumen en `/var/lib/postgresql` (no en `/var/lib/postgresql/data`).
 - Si el puerto está ocupado, cambia `POSTGRES_PORT` / `VALKEY_PORT` en `.env` y actualiza los secretos de la API.
+- Si `vibra-postgres-1` no arranca o la base «no tiene nada», comprueba quién tiene el puerto: `podman ps --format '{{.Names}}\t{{.Ports}}' | grep 5432`. Otro contenedor de PostgreSQL (de otro proyecto) puede ocuparlo y responder en su lugar, con otros roles y datos. Páralo con `podman stop <nombre>` y vuelve a ejecutar `up -d`, o usa otro `POSTGRES_PORT`.
 - Nunca versiones `.env` ni cadenas de conexión.
