@@ -7,7 +7,7 @@ Todo lo relacionado con la base de datos de Vibra (decisión 002): migraciones D
 | `compose/` | PostgreSQL 18 + Valkey para desarrollo local (Podman) | listo |
 | `database/` | [Creación de la base de datos](database/create_database.sql) `VibraDB` | listo |
 | `migrations/<módulo>/` | Migraciones `NNNN_nombre.sql` | iniciales listas; falta `IngestJob` (Sprint 3) |
-| `seeds/` | Datos de desarrollo | álbumes, los planes y las vistas previas; los álbumes y las vistas previas los generan los scripts de `vibra-cdn-worker` |
+| `seeds/` | Datos de desarrollo | álbumes, los planes, las imágenes de artista y las vistas previas; los álbumes y las vistas previas los generan los scripts de `vibra-cdn-worker` |
 | `docs/` | [Esquema y diagramas ER](docs/schema.md) | listo |
 
 ## Convenciones
@@ -29,7 +29,7 @@ La fuente son las decisiones 017 (convenciones) y 018 (tablas) de `vibra-docs`.
 
 **Orden de las migraciones** (obligatorio por las claves foráneas entre esquemas): Identity → Catalog → Streaming → Library → History → Billing. Cada módulo tiene su diario `<módulo>_schemaversions`. La primera migración de Catalog ejecuta `CREATE EXTENSION IF NOT EXISTS pg_trgm`; los índices de búsqueda pertenecen a Catalog.
 
-Las semillas usan valores fijos de `<Tabla>Code`, `FileKey` y `CoverKey` para que los archivos subidos a R2 sigan coincidiendo tras recrear la base.
+Las semillas usan valores fijos de `<Tabla>Code`, `FileKey`, `CoverKey` e `ImageKey` para que los archivos subidos a R2 sigan coincidiendo tras recrear la base.
 
 ## Crear la base de datos
 
@@ -51,6 +51,8 @@ podman exec -i vibra-postgres-1 psql -U vibra -d VibraDB -v ON_ERROR_STOP=1 < se
 ```
 
 La cabecera de cada archivo indica qué objetos hay que subir a R2.
+
+Las imágenes de los artistas de ejemplo van en `seeds/0008_artist_images.sql`. Ejecútala después de las semillas de sus álbumes; su cabecera indica qué objetos hay que subir a R2.
 
 Las vistas previas de 30 s tienen su propia semilla (`NNNN_previews.sql`), que genera `vibra-cdn-worker/scripts/vistas-previas.py` a partir de las pistas ya cargadas. Ejecútala después de las semillas de los álbumes (ver `GUIA-subidas.md` en ese repositorio).
 

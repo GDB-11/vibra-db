@@ -45,6 +45,7 @@ erDiagram
         bigint ArtistId PK
         uuid ArtistCode UK
         text Name
+        uuid ImageKey "opcional"
     }
     Album {
         bigint AlbumId PK
