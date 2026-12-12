@@ -27,7 +27,7 @@ La fuente son las decisiones 017 (convenciones) y 018 (tablas) de `vibra-docs`.
 | UTC | Siempre: instantes en `timestamptz` (nunca `timestamp`) y zona horaria `UTC`; las fechas sin hora usan `date` |
 | Fechas de negocio | Sin valor por defecto; las asigna la aplicación (`TimeProvider`) |
 
-**Orden de las migraciones** (obligatorio por las claves foráneas entre esquemas): Identity → Catalog → Streaming → Library → History → Billing. Cada módulo tiene su diario `<módulo>_schemaversions`. La primera migración de Catalog ejecuta `CREATE EXTENSION IF NOT EXISTS pg_trgm`; los índices de búsqueda pertenecen a Catalog.
+**Orden de las migraciones** (obligatorio por las claves foráneas entre esquemas): Identity → Catalog → Streaming → Library → History → Billing. Cada módulo tiene su diario `<módulo>_schemaversions`. La primera migración de Catalog ejecuta `CREATE EXTENSION IF NOT EXISTS pg_trgm`; los índices de búsqueda pertenecen a Catalog. `0003` añade `unaccent` para que la búsqueda no distinga tildes.
 
 Las semillas usan valores fijos de `<Tabla>Code`, `FileKey`, `CoverKey` e `ImageKey` para que los archivos subidos a R2 sigan coincidiendo tras recrear la base.
 

@@ -210,5 +210,5 @@ erDiagram
 | Bloqueo de cuentas | No hay columna `LockoutEnabled`; el almacén de Identity puede considerar el bloqueo siempre activo |
 | Unicidad compuesta | `Track` (`AlbumId`, `DiscNumber`, `TrackNumber`), `TrackArtist` (`TrackId`, `ArtistId`), `AudioFile` (`TrackId`, `Kind`), `TrackLike` (`UserId`, `TrackId`), `ArtistFollow` (`UserId`, `ArtistId`) |
 | Unicidad parcial | Una `Subscription` `Active` o `PastDue` por usuario; una `Purchase` por usuario y pista o álbum |
-| Búsqueda | Índices GIN de trigramas y de texto completo (`to_tsvector('simple', …)`) en `Artist.Name`, `Album.Title` y `Track.Title`. Las consultas deben usar la misma expresión |
+| Búsqueda | Índices GIN de trigramas y de texto completo (`to_tsvector('simple', …)`) en `Artist.Name`, `Album.Title` y `Track.Title`, sobre `catalog.immutable_unaccent(…)` para no distinguir tildes (`0003`). Las consultas deben usar la misma expresión |
 | Pendiente | `streaming."IngestJob"` (Sprint 3). `StoreTransactionId` sin restricción única hasta verificar StoreKit local |
