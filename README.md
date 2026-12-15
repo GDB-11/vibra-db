@@ -6,7 +6,7 @@ Todo lo relacionado con la base de datos de Vibra (decisión 002): migraciones D
 |---|---|---|
 | `compose/` | PostgreSQL 18 + Valkey para desarrollo local (Podman) | listo |
 | `database/` | [Creación de la base de datos](database/create_database.sql) `VibraDB` | listo |
-| `migrations/<módulo>/` | Migraciones `NNNN_nombre.sql` | iniciales listas; falta `IngestJob` (Sprint 3) |
+| `migrations/<módulo>/` | Migraciones `NNNN_nombre.sql` | listas |
 | `seeds/` | Datos de desarrollo | álbumes, los planes, las imágenes de artista y las vistas previas; los álbumes y las vistas previas los generan los scripts de `vibra-cdn-worker` |
 | `docs/` | [Esquema y diagramas ER](docs/schema.md) | listo |
 
